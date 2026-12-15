@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Text.RegularExpressions;
 
+
 namespace Humanizer
 {
     /// <summary>
@@ -25,6 +26,21 @@ namespace Humanizer
 
         private static string FromPascalCase(string input)
         {
+            bool hasLetter = false;
+
+            foreach (char c in input)
+            {
+                if (char.IsLetter(c))
+                {
+                    hasLetter = true;
+                    break;
+                }
+            }
+
+            if (!hasLetter)
+            {
+                return input;
+            }
             var result = string.Join(" ", PascalCaseWordPartsRegex
                 .Matches(input).Cast<Match>()
                 .Select(match => match.Value.ToCharArray().All(char.IsUpper) &&
